@@ -1,3 +1,14 @@
 spring:
+  config:
+    import: classpath:/application-secret.yml
   application:
     name: external-service
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+  datasource:
+    driverClassName: org.h2.Driver
