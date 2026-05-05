@@ -22,7 +22,7 @@ public class CreditHistoryFacadeImpl implements CreditHistoryFacade {
     public CreditHistoryDto getCreditHistory(String tin) {
 
         //проверка, что ИНН действительно состоит из 10 цифр
-        if (tin.matches("\\d{10}")) {
+        if (!tin.matches("\\d{10}")) {
             throw new InvalidTinException("TIN must contain exactly 10 digits");
         }
 
