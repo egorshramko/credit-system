@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: external-service
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER:admin}
+    password: ${DB_PASSWORD:admin}
+    driverClassName: org.h2.Driver
+
+---
+spring:
+  config:
+    activate:
+      on-profile:
+        - dev
+        - test
+
+  h2:
+    console:
+      enabled: true
+      settings:
+        webAllowOthers: true
+logging:
+  level:
+    root: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile:
+        - uat
+        - prod
+  h2:
+    console:
+      enabled: false
+logging:
+  level:
+    root: INFO
